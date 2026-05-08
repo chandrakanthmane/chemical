@@ -1,6 +1,4 @@
-import { createRootRoute, useLocation } from "@tanstack/react-router";
-import { Outlet, HeadContent, Scripts } from "@tanstack/react-router";
-import appCss from "../styles.css?url";
+import { createRootRoute, Outlet, useLocation } from "@tanstack/react-router";
 import { AppLayout } from "@/components/AppLayout";
 
 function RootComponent() {
@@ -26,33 +24,6 @@ function NotFoundComponent() {
 }
 
 export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ReputAI — Chemical Certification Workflow" },
-      { name: "description", content: "Professional chemical certification assessment workflow." },
-    ],
-    links: [{ rel: "stylesheet", href: appCss }],
-  }),
-  shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
 });
-
-function RootShell({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
-
-// keep Outlet referenced for clarity
-export const _outlet = Outlet;
