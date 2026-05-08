@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>ChemAssess Pro</title>
+    <script>
+      // Redirect all GitHub Pages 404s back to the SPA entry point,
+      // preserving the path as a query param for the router to handle.
+      var base = '/chemical/';
+      var path = window.location.pathname.replace(base, '');
+      var search = window.location.search;
+      var hash = window.location.hash;
+      var query = (path ? '?p=' + encodeURIComponent(path) : '') +
+                  (search ? (path ? '&' : '?') + search.slice(1) : '') +
+                  hash;
+      window.location.replace(base + query);
+    </script>
+  </head>
+  <body></body>
+</html>
